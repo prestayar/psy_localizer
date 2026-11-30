@@ -21,7 +21,7 @@ class LocalizerSpecificPriceController extends SpecificPriceController
     public function listAction(Request $request, int $productId): JsonResponse
     {
         $response = parent::listAction($request, $productId);
-        $data = $response->getData(true);
+        $data = json_decode((string) $response->getContent(), true);
 
         $localizer = \Module::getInstanceByName('psy_localizer');
         if (!is_array($data) || !isset($data['specificPrices']) || !is_array($data['specificPrices']) || !$localizer) {
