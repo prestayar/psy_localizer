@@ -72,6 +72,13 @@ div.code-toolbar, div.code-toolbar * {
   transform-origin: left top;
 }
 
+/* Core RTL overrides Popper's left offset with an important declaration. */
+#product_footer_actions_dropdown + .dropdown-menu[x-placement="bottom-start"],
+#product_footer_actions_dropdown + .dropdown-menu[x-placement="top-start"] {
+  left: 0 !important;
+  right: auto;
+}
+
 .grid-table td.date_time-type > time {
   direction: ltr;
   unicode-bidi: isolate;
