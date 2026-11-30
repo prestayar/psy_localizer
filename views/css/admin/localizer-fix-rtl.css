@@ -61,3 +61,8 @@ div.code-toolbar, div.code-toolbar * {
   transform: none !important;
   -webkit-transform: none !important;
 }
+
+.grid-table td.date_time-type > time {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
