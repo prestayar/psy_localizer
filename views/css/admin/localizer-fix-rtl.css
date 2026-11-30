@@ -62,6 +62,16 @@ div.code-toolbar, div.code-toolbar * {
   -webkit-transform: none !important;
 }
 
+/* PhotoSwipe calculates pan and zoom from the left edge in RTL as well. */
+.pswp .pswp__img {
+  left: 0;
+  right: auto;
+}
+
+.pswp .pswp__zoom-wrap {
+  transform-origin: left top;
+}
+
 .grid-table td.date_time-type > time {
   direction: ltr;
   unicode-bidi: isolate;
