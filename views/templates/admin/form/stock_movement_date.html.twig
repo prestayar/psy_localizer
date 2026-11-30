@@ -1,0 +1,10 @@
+{% block text_preview_widget %}
+  {% if jalali_date is defined %}
+    {{- block('form_widget_simple', '@PrestaShop/Admin/TwigTemplateForm/prestashop_ui_kit_base.html.twig') -}}
+    <span class="label text-preview {{ preview_class }}">
+      <span class="text-preview-value"><bdi dir="ltr">{{ jalali_date }}</bdi></span>
+    </span>
+  {% else %}
+    {{- block('text_preview_widget', '@PrestaShop/Admin/TwigTemplateForm/prestashop_ui_kit_base.html.twig') -}}
+  {% endif %}
+{% endblock %}

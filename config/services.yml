@@ -1,4 +1,9 @@
 services:
+  PrestaYar\Localizer\Form\Extension\StockMovementDateExtension:
+    arguments:
+      - '@twig.form.renderer'
+    tags: ['form.type_extension']
+
   PrestaYar\Localizer\Twig\Extension\LocalizerLocalizationExtension:
     decorates: PrestaShopBundle\Twig\Extension\LocalizationExtension
     autowire: true
