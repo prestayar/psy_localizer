@@ -1,0 +1,9 @@
+{% extends '@PrestaShopCore/Admin/Sell/Catalog/Product/index.html.twig' %}
+
+{% block stylesheets %}
+  {% if ps.isRtlLanguage %}
+    {{ parent()|replace({'themes/new-theme/public/product_catalog.css': 'themes/new-theme/public/product_catalog_rtl.css'})|raw }}
+  {% else %}
+    {{ parent() }}
+  {% endif %}
+{% endblock %}
