@@ -64,3 +64,13 @@
 	color: #8d660d;
 	font-weight: bold;
 }
+
+.wsdk-sidebar-toggle,
+.wsdk-header-toggle-wrapper {
+    display: none !important;
+}
+
+#content #wsdk-dashboard a.wsdk-dashboard__support-link,
+#content #wsdk-dashboard .wsdk-health-badges a[data-state="refresh"] {
+    text-decoration: none;
+}
