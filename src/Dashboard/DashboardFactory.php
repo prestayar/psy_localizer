@@ -8,7 +8,6 @@ use DateTimeImmutable;
 use Module;
 use PrestaSDK\V071\Dashboard\DashboardBuilder;
 use PrestaSDK\V071\Dashboard\Widget\ChecklistWidget;
-use PrestaSDK\V071\Dashboard\Widget\HealthWidget;
 
 class DashboardFactory
 {
@@ -31,7 +30,7 @@ class DashboardFactory
                 'js' => $module->getPathUri() . 'views/js/wsdk_dashboard.js',
             ],
             'default_widgets' => [
-                'health' => ['class' => HealthWidget::class],
+                'health' => ['class' => LocalizerHealthWidget::class],
                 'checklist' => ['class' => ChecklistWidget::class],
             ],
             'widget_configuration' => [

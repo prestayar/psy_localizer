@@ -36,7 +36,7 @@ class LocalizerAdmin extends AdminController
     public function __construct()
     {
         parent::__construct();
-        $this->translationClass = self::class;
+        $this->translationClass = 'localizeradmin';
     }
     
     public function getmenuItems()
