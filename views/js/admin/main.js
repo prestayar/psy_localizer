@@ -69,6 +69,7 @@ function initdatePickers() {
             if ($valueDefault && $valueDefault !== '0000-00-00') {
                 $initialValue = true;
             }
+            const dateOnly = $initialValue && /^\d{4}-\d{2}-\d{2}$/.test($valueDefault);
 
             if ($format && $format === 'YYYY-MM-DD H:m:s') {
                 $timePicker = {
@@ -79,8 +80,8 @@ function initdatePickers() {
                 };
             }
 
-            $(picker).persianDatepicker({
-                initialValue: $initialValue,
+            const datepicker = $(picker).persianDatepicker({
+                initialValue: $initialValue && !dateOnly,
                 autoClose: true,
                 initialValueType: 'gregorian',
                 observer: true,
@@ -95,6 +96,9 @@ function initdatePickers() {
                     }
                 }
             });
+            if (dateOnly) {
+                datepicker.setDate(new convertDate($valueDefault).inputDate.getTime());
+            }
         });
 
         $datePickers.closest("form").submit(function() {

@@ -11,8 +11,10 @@ declare(strict_types=1);
 
 namespace PrestaYar\Localizer\Native;
 
-use Morilog\Jalali\Jalalian;
+use DateTimeImmutable;
+use DateTimeZone;
 use Morilog\Jalali\CalendarUtils;
+use Morilog\Jalali\Jalalian;
 use PrestaShop\PrestaShop\Core\Grid\Data\GridData;
 use PrestaShop\PrestaShop\Core\Grid\Record\RecordCollection;
 
@@ -161,6 +163,26 @@ class NativeCorePrestashop
         }
     }
 
+    public static function getShopTimezone(): DateTimeZone
+    {
+        $timezone = \Configuration::get('PS_TIMEZONE');
+
+        return new DateTimeZone($timezone ?: date_default_timezone_get());
+    }
+
+    public static function parseShopDate(string $date): DateTimeImmutable|false
+    {
+        $timezone = self::getShopTimezone();
+        $parsed = date_create_immutable($date, $timezone);
+
+        return $parsed === false ? false : $parsed->setTimezone($timezone);
+    }
+
+    public static function formatJalaliDate(DateTimeImmutable $date, string $format): string
+    {
+        return Jalalian::forge($date->getTimestamp(), $date->getTimezone())->format($format);
+    }
+
     public function getDataModifiedRecords($data)
     {
         $records = [];
@@ -170,9 +192,9 @@ class NativeCorePrestashop
                     continue;
                 }
 
-                $date = strtotime($value);
-                if (!empty($date) && $date > 0) {
-                    $record[$key] = Jalalian::forge($date)->format('Y-m-d H:i:s');
+                $date = self::parseShopDate($value);
+                if ($date !== false && $date->getTimestamp() > 0) {
+                    $record[$key] = self::formatJalaliDate($date, 'Y-m-d H:i:s');
                 }
             }
             $records[] = $record;

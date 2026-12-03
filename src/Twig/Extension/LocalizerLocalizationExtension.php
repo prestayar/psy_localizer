@@ -4,18 +4,20 @@ declare(strict_types=1);
 
 namespace PrestaYar\Localizer\Twig\Extension;
 
-use DateTime;
+use DateTimeImmutable;
 use DateTimeInterface;
 use PrestaShopBundle\Twig\Extension\LocalizationExtension;
+use PrestaYar\Localizer\Native\NativeCorePrestashop;
 
 class LocalizerLocalizationExtension extends LocalizationExtension
 {
     public function dateFormatFull($date): string
     {
-        if (!$date instanceof DateTimeInterface) {
-            $date = new DateTime($date);
-        }
+        $timezone = NativeCorePrestashop::getShopTimezone();
+        $date = $date instanceof DateTimeInterface
+            ? DateTimeImmutable::createFromInterface($date)
+            : new DateTimeImmutable($date, $timezone);
 
-        return \Tools::displayDate($date->format('Y-m-d H:i:s'), true);
+        return \Tools::displayDate($date->setTimezone($timezone)->format('Y-m-d H:i:s'), true);
     }
 }

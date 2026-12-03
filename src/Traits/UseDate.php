@@ -12,7 +12,8 @@ declare(strict_types=1);
 namespace PrestaYar\Localizer\Traits;
 
 use Carbon\Carbon;
-use Morilog\Jalali\Jalalian;
+use DateTimeImmutable;
+use PrestaYar\Localizer\Native\NativeCorePrestashop;
 
 trait UseDate
 {
@@ -31,10 +32,13 @@ trait UseDate
         }
 
         if (is_numeric($date)) {
-            $date = date('Y-m-d H:i:s', (int) $date);
+            $dateTime = (new DateTimeImmutable('@' . (int) $date))->setTimezone(NativeCorePrestashop::getShopTimezone());
+            $date = $dateTime->format('Y-m-d H:i:s');
+        } else {
+            $dateTime = NativeCorePrestashop::parseShopDate($date);
         }
 
-        if (!($time = strtotime($date))) {
+        if ($dateTime === false || $dateTime->getTimestamp() === 0) {
             return $date;
         }
 
@@ -54,7 +58,7 @@ trait UseDate
             return self::getJalaliDate($date, $date_format);
         }
 
-        return date($date_format, $time);
+        return $dateTime->format($date_format);
     }
 
     /**
@@ -67,23 +71,23 @@ trait UseDate
      */
     public static function getJalaliDate($dateTime, $format = null): mixed
     {
-        $format = !empty($format)? $format : \Context::getContext()->language->date_format_full;
+        $format = !empty($format) ? $format : \Context::getContext()->language->date_format_full;
 
         if (empty($dateTime)) {
-            $time = Carbon::now();
+            $date = Carbon::now(NativeCorePrestashop::getShopTimezone())->toDateTimeImmutable();
         } else {
-            $time = strtotime($dateTime);
-            if (empty($time) || $time < 0) {
+            $date = NativeCorePrestashop::parseShopDate($dateTime);
+            if ($date === false || $date->getTimestamp() <= 0) {
                 return $dateTime;
             }
         }
 
         // 3000 year jalali
-        if ($time < '32503667400') {
-            return Jalalian::forge($time)->format($format);
+        if ($date->getTimestamp() < 32503667400) {
+            return NativeCorePrestashop::formatJalaliDate($date, $format);
         }
 
-        return date($format, $time);
+        return $date->format($format);
     }
 
     /**
@@ -99,7 +103,9 @@ trait UseDate
     public function displayDateCustom($date, string $format = 'd F Y', bool $gregorian = false): mixed
     {
         if (!empty($gregorian)) {
-            return date($format, strtotime($date));
+            $dateTime = NativeCorePrestashop::parseShopDate($date);
+
+            return $dateTime === false ? $date : $dateTime->format($format);
         }
 
         return self::getJalaliDate($date, $format);

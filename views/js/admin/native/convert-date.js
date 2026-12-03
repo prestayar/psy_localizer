@@ -70,6 +70,12 @@ convertDate.prototype = {
         }
     },
     convertDate: function(date) {
+        if (this.format === '_FORMAT_DATE_DASH_' && this.checkDate(date)) {
+            // Date-only ISO strings are parsed as UTC by JavaScript.
+            const [year, month, day] = this.arrayDate;
+            return new Date(year, month - 1, day);
+        }
+
         if( this.checkDate(date) ) // true => gregorian and false => jalali
             return new Date(date);
         else
