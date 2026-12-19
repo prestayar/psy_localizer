@@ -83,3 +83,45 @@ div.code-toolbar, div.code-toolbar * {
   direction: ltr;
   unicode-bidi: isolate;
 }
+
+#categories-modal-content .category-tree {
+  direction: rtl;
+}
+
+#categories-modal-content .category-tree-inputs {
+  direction: rtl;
+  justify-content: flex-start;
+  padding: 0;
+  padding-inline-start: var(--cdk-size-24);
+  text-align: start;
+}
+
+#categories-modal-content .category-tree-inputs label {
+  direction: rtl;
+  justify-content: flex-start;
+  text-align: start;
+}
+
+#categories-modal-content .children-list {
+  padding: 0;
+  padding-inline-start: var(--cdk-size-16);
+}
+
+#product-combinations-generate #attributes-list-selector .attribute-group .attribute-group-header {
+  align-items: center;
+  flex-wrap: wrap;
+  padding-inline-end: var(--cdk-size-12);
+}
+
+#product-combinations-generate #attributes-list-selector .attribute-group-header .attribute-group-name {
+  flex: 1 1 10rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#product-combinations-generate #attributes-list-selector .attribute-group-header .md-checkbox.attribute-group-checkbox {
+  position: relative;
+  inset: auto;
+  margin-inline-start: auto;
+  margin-block: var(--cdk-size-8);
+}
