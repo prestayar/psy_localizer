@@ -147,7 +147,7 @@ class LocalizerModule extends PrestaSDKModule
         $this->context->controller->addCSS($this->getPathUri() . 'views/libs/prism/prism.css');
         $this->context->controller->addJS($this->getPathUri() . 'views/libs/prism/prism.js');
         $this->context->controller->addJS($this->getPathUri() . 'views/libs/tinymce/tinymce.min.js');
-        $this->context->controller->addJS($this->getPathUri() . 'views/js/admin/localizer-editor-tinySetup.js');
+        $this->context->controller->addJS($this->getPathUri() . 'views/js/admin/localizer-editor-tinySetup.js?v=2');
     }
 
     public function hookActionAdminLoginControllerSetMedia()

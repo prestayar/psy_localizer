@@ -400,25 +400,40 @@ function displayTinyMCE(selector = null, configuration = {}) {
     var originalSetup = configuration.setup;
     configuration.editor_selector = selector;
     configuration.setup = function(ed) {
-        ed.on('LoadContent', function(ed) {
+        const textarea = ed.getElement();
+        const isProductField = textarea && textarea.closest('form[name="product"].product-form');
+
+        if (isProductField) {
+            ed.on('input change Undo Redo', function() {
+                const previousValue = textarea.value;
+                ed.save({set_dirty: false});
+
+                // PrestaShop checks for unsaved product changes on the original form field.
+                if (textarea.value !== previousValue) {
+                    textarea.dispatchEvent(new Event('change', {bubbles: true}));
+                }
+            });
+        } else {
+            ed.on('change blur', function() {
+                tinymce.triggerSave();
+            });
+        }
+
+        ed.on('LoadContent', function() {
             // Fix modal windows visual issues with elements.
             $('.tox-tinymce-aux').attr('style', 'z-index: 9999 !important;position: relative;');
 
-            handleCounterTiny(tinymce.activeEditor.id);
+            handleCounterTiny(ed);
         });
-        ed.on('change', function(ed, e) {
-            tinymce.triggerSave();
-            handleCounterTiny(tinymce.activeEditor.id);
-        });
-        ed.on('blur', function(ed) {
-            tinymce.triggerSave();
+        ed.on('change', function() {
+            handleCounterTiny(ed);
         });
         // Default values
-        ed.on('init', function (e)
+        ed.on('init', function ()
         {
-            tinymce.activeEditor.getDoc().body.style.fontSize = default_font_size;
-            tinymce.activeEditor.getDoc().body.style.fontFamily = default_font;
-            handleCounterTiny(tinymce.activeEditor.id);
+            ed.getBody().style.fontSize = default_font_size;
+            ed.getBody().style.fontFamily = default_font;
+            handleCounterTiny(ed);
         });
 
         if (typeof originalSetup === 'function') {
@@ -428,11 +443,11 @@ function displayTinyMCE(selector = null, configuration = {}) {
 
     tinyConfiguration(configuration);
 }
-function handleCounterTiny(id) {
-    let textarea = $('#'+id);
+function handleCounterTiny(editor) {
+    let textarea = $(editor.getElement());
     let counter = textarea.attr('counter');
     let counter_type = textarea.attr('counter_type');
-    let max = tinyMCE.activeEditor.getContent({format : 'text'}).length;
+    let max = editor.getContent({format : 'text'}).length;
 
     textarea.parent().find('span.currentLength').text(max);
     if ('recommended' !== counter_type && max > counter) {
