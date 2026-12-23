@@ -93,7 +93,7 @@ class LocalizerModule extends PrestaSDKModule
             if (!empty($this->getFromConfigs('BackofficeFont'))) {
                 $this->context->controller->addCSS($this->getPathUri() . '/views/css/admin/localizer-font.css');
             }
-            $this->context->controller->addCSS($this->getPathUri() . '/views/css/admin/localizer-fix-rtl.css');
+            $this->context->controller->addCSS($this->getPathUri() . 'views/css/admin/localizer-fix-rtl.css?v=4296');
         }
 
     }
