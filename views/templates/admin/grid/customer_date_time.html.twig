@@ -1,0 +1,6 @@
+{% set dateValue = record[column.id] %}
+{% if dateValue is empty or dateValue == constant('PrestaShop\\PrestaShop\\Core\\Util\\DateTime\\DateTime::NULL_VALUE') %}
+  {{ column.options.empty_data }}
+{% else %}
+  <time datetime="{{ dateValue|date('c') }}">{{ dateValue|date_format_full }}</time>
+{% endif %}
